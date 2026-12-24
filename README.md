@@ -13,7 +13,7 @@
 
 ### 🎯 1. Deep Learning Emotion Recognition
 - CNN-based model classifies faces into six emotions: **angry**, **fear**, **happy**, **neutral**, **sad**, and **surprise**.
-- Trained on 28,709 images and tested on 3,589 images from the FER-2013 dataset, achieving a test accuracy of **64.78%**.
+- Trained on FER-2013. The saved model reaches **63.0% accuracy** and a macro F1 of 0.61 on the 7,067 FER-2013 test images of these six emotions.
 
 ### ⚡ 2. Pretrained Model Support
 - Ships with the ready-to-use `Emotions_classifier.h5` Keras model.
@@ -84,6 +84,25 @@ streamlit run Emotional_Classifier_app.py
 ```
 
 Then upload an image (or take a picture) to get an emotion prediction.
+
+---
+
+## 📏 Results
+
+`Emotions_classifier.h5` scored on 7,067 FER-2013 test images, with the same preprocessing as the app. The `disgust` images are left out, because the model has no such class.
+
+| Emotion | Precision | Recall | F1 | Images |
+|---|---|---|---|---|
+| Angry | 0.463 | 0.700 | 0.558 | 958 |
+| Fear | 0.497 | 0.420 | 0.455 | 1,024 |
+| Happy | 0.815 | 0.874 | 0.843 | 1,774 |
+| Neutral | 0.731 | 0.397 | 0.514 | 1,233 |
+| Sad | 0.509 | 0.516 | 0.512 | 1,247 |
+| Surprise | 0.731 | 0.807 | 0.767 | 831 |
+
+**Accuracy: 0.630. Macro F1: 0.608.** Always answering "happy" would score 0.251. The model is good at happy and surprise, and often reads neutral, sad and fearful faces as angry.
+
+The training code is not in this repo, so it can't be confirmed that none of these images were used in training. To repeat the test, run `python evaluate.py path/to/fer2013/test`.
 
 ---
 
